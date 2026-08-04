@@ -14,6 +14,7 @@ describe('Transferências', () => {
         cy.get('label[for="conta-destino"]').parent().as('campo-conta-destino')
         cy.get('@campo-conta-destino').click()
         cy.get('@campo-conta-destino').contains('Maria Oliveira com saldo de R$ ').click()
+        
         cy.get('#valor').click().type('10')
 
         cy.contains('button', 'Transferir').click()
