@@ -1,11 +1,8 @@
 describe('Transferências', () => {
     beforeEach(() => {
         cy.visit('/')
-        cy.fixture('credenciais').then(credenciais => {
-            cy.get('#username').click().type(credenciais.valida.usuario)
-            cy.get('#senha').click().type(credenciais.valida.senha)
-        })
-        cy.contains('button', 'Entrar').click()
+        cy.fazerLoginComCredenciaisValidas()
+
     })
     it('Deve transferir quando informar dados e valor válidos ', () => {
         cy.get('label[for="conta-origem"]').parent().as('campo-conta-origem')
@@ -14,11 +11,11 @@ describe('Transferências', () => {
         cy.get('label[for="conta-destino"]').parent().as('campo-conta-destino')
         cy.get('@campo-conta-destino').click()
         cy.get('@campo-conta-destino').contains('Maria Oliveira com saldo de R$ ').click()
-        
+
         cy.get('#valor').click().type('10')
 
         cy.contains('button', 'Transferir').click()
-        cy.get('.toast').should('have.text', 'Transferência realizada!')
+        cy.verificarMensagemNoToast('Transferência realizada!')
     })
 
 })
