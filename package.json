@@ -22,6 +22,7 @@
   },
   "homepage": "https://github.com/pamelatf/banco-web-tests#readme",
   "devDependencies": {
-    "cypress": "^15.19.0"
+    "cypress": "^15.19.0",
+    "cypress-mochawesome-reporter": "^5.0.0"
   }
 }
