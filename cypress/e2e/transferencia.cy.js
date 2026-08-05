@@ -5,17 +5,11 @@ describe('Transferências', () => {
 
     })
     it('Deve transferir quando informar dados e valor válidos ', () => {
-        cy.get('label[for="conta-origem"]').parent().as('campo-conta-origem')
-        cy.get('@campo-conta-origem').click()
-        cy.get('@campo-conta-origem').contains('João da Silva com saldo de R$ ').click()
-        cy.get('label[for="conta-destino"]').parent().as('campo-conta-destino')
-        cy.get('@campo-conta-destino').click()
-        cy.get('@campo-conta-destino').contains('Maria Oliveira com saldo de R$ ').click()
-
-        cy.get('#valor').click().type('10')
-
-        cy.contains('button', 'Transferir').click()
+        cy.realizarTransferencia('Maria', 'João', '1269.48')
         cy.verificarMensagemNoToast('Transferência realizada!')
     })
-
+    it('Deve apresentar erro quando tentar transferir mais que 5 mil sem informar token', () => {
+        cy.realizarTransferencia('Maria', 'João', '5999.99')
+        cy.verificarMensagemNoToast('Autenticação necessária para transferências acima de R$5.000,00.')
+    })
 })
